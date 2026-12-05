@@ -1,0 +1,18 @@
+name: Synthetic CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  required:
+    name: Required fixture check
+    runs-on: ubuntu-latest
+    steps:
+      - run: test synthetic = synthetic
+  optional:
+    name: Optional fixture check
+    runs-on: ubuntu-latest
+    steps:
+      - run: test synthetic = synthetic
